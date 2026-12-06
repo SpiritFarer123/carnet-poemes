@@ -21,12 +21,13 @@ PICTURE: le carnet lui-même (liste + page ouverte) ; un nuage-bulle d'encourage
 COLOUR and TYPE: lilas dominant, pêche en soutien, rose bonbon en accent, menthe pour les touches ; nuit prune. Caveat (manuscrit) + Nunito.
 LAYOUT: titre manuscrit et bulle en haut ; carnet en deux colonnes (liste / page), empilé sous 760px.
 */
-:root{color-scheme:light;--bg:#efe6fb;--bg2:#fde3dc;--ink:#3d2f55;--soft:#7a6a94;--paper:#fffaf7;--line:#eadff5;--accent:#e9789f;--accentInk:#fff;--mint:#d4f1e4;--shadow:rgba(120,90,160,.16)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#221a31;--bg2:#2c2140;--ink:#f1e9fb;--soft:#bfb0d6;--paper:#2f2545;--line:#43365e;--accent:#f59ab9;--accentInk:#2a1c33;--mint:#2c4a43;--shadow:rgba(0,0,0,.4)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#221a31;--bg2:#2c2140;--ink:#f1e9fb;--soft:#bfb0d6;--paper:#2f2545;--line:#43365e;--accent:#f59ab9;--accentInk:#2a1c33;--mint:#2c4a43;--shadow:rgba(0,0,0,.4)}
+:root{color-scheme:light;--bg:#efe6fb;--bg2:#fde3dc;--ink:#3d2f55;--soft:#7a6a94;--paper:#fffaf7;--line:#eadff5;--accent:#e9789f;--accentInk:#fff;--mint:#d4f1e4;--shadow:rgba(120,90,160,.16);--stars:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22270%22%20height%3D%22270%22%3E%3Cg%20fill%3D%22%23b89ae6%22%20fill-opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2231%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2212%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2258%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%22201%22%20cy%3D%2222%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22110%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22140%22%20r%3D%222.1%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22118%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22170%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%22190%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22215%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22230%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22212%22%20cy%3D%22250%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%220.9%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%2280%22%20r%3D%221.3%22/%3E%3C/g%3E%3Cpath%20d%3D%22M150%20180l3%207%207%203-7%203-3%207-3-7-7-3%207-3z%20M60%2060l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23b89ae6%22%20fill-opacity%3D%22.55%22/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a2347;--bg2:#4a3566;--ink:#f1e9fb;--soft:#bfb0d6;--paper:#362c55;--line:#4c4170;--accent:#f59ab9;--accentInk:#2a1c33;--mint:#2f4f6b;--shadow:rgba(0,0,0,.4);--stars:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22270%22%20height%3D%22270%22%3E%3Cg%20fill%3D%22%23fff6d6%22%20fill-opacity%3D%22.85%22%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2231%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2212%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2258%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%22201%22%20cy%3D%2222%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22110%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22140%22%20r%3D%222.1%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22118%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22170%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%22190%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22215%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22230%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22212%22%20cy%3D%22250%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%220.9%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%2280%22%20r%3D%221.3%22/%3E%3C/g%3E%3Cpath%20d%3D%22M150%20180l3%207%207%203-7%203-3%207-3-7-7-3%207-3z%20M60%2060l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff6d6%22%20fill-opacity%3D%22.85%22/%3E%3C/svg%3E")}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a2347;--bg2:#4a3566;--ink:#f1e9fb;--soft:#bfb0d6;--paper:#362c55;--line:#4c4170;--accent:#f59ab9;--accentInk:#2a1c33;--mint:#2f4f6b;--shadow:rgba(0,0,0,.4);--stars:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22270%22%20height%3D%22270%22%3E%3Cg%20fill%3D%22%23fff6d6%22%20fill-opacity%3D%22.85%22%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2231%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2212%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2258%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%22201%22%20cy%3D%2222%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22110%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22140%22%20r%3D%222.1%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22118%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22170%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%22190%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22215%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22230%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22212%22%20cy%3D%22250%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%220.9%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%2280%22%20r%3D%221.3%22/%3E%3C/g%3E%3Cpath%20d%3D%22M150%20180l3%207%207%203-7%203-3%207-3-7-7-3%207-3z%20M60%2060l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff6d6%22%20fill-opacity%3D%22.85%22/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
-background:radial-gradient(1200px 600px at 10% -10%,var(--bg2),transparent 60%),radial-gradient(900px 500px at 100% 0%,var(--mint),transparent 55%),var(--bg);background-attachment:fixed}
+background:var(--stars),radial-gradient(1200px 600px at 10% -10%,var(--bg2),transparent 60%),radial-gradient(900px 500px at 100% 0%,var(--mint),transparent 55%),var(--bg);background-attachment:fixed;transition:background-color .9s ease,color .9s ease}
+.book,.side,.bubble,.card,.search,.theme,.panel{transition:background-color .9s ease,color .9s ease,box-shadow .3s}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -66,9 +67,9 @@ h1 small{display:block;font:600 16px/1.4 Nunito,sans-serif;color:var(--soft);mar
 .card span{display:block;font-size:14px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{color:var(--soft);text-align:center;padding:24px 8px;font-size:15px}
 .page{padding:clamp(22px,4vw,48px);position:relative;background:repeating-linear-gradient(var(--paper) 0 35px,var(--line) 35px 36px);background-position:0 18px}
-.page.tint{--paper:var(--pc);--line:color-mix(in srgb,var(--pc) 75%,#9a86b8);--soft:#6e5e88;color:#3d2f55;transition:background-color .4s}
-.page.tint .f-title,.page.tint .f-text{background:rgba(255,255,255,.55);color:#3d2f55}
-.page.tint .ghost{background:rgba(255,255,255,.6);color:#3d2f55}
+.page{transition:background-color .9s ease}
+.page.tint{--line:color-mix(in srgb,var(--pc) 55%,var(--soft) 25%);background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px) 0 18px,var(--stars),linear-gradient(165deg,color-mix(in srgb,var(--pc) 70%,var(--paper)),color-mix(in srgb,var(--pc) 30%,var(--paper)) 70%)}
+.page.tint .f-title,.page.tint .f-text{background:color-mix(in srgb,var(--paper) 75%,transparent)}
 .theme{position:fixed;top:14px;right:14px;z-index:6;width:48px;height:48px;padding:0;background:var(--paper);color:var(--ink);font-size:22px;box-shadow:0 6px 18px var(--shadow)}
 .page h2{font:700 clamp(36px,5vw,48px)/1.05 Caveat,cursive;margin:0 0 4px}
 .meta{color:var(--soft);font-size:14px;margin-bottom:20px}
@@ -176,7 +177,9 @@ const MESSAGES=[
 "Une page blanche, c'est un monde qui t'attend.","Les fleurs aussi poussent lentement.","Tu fais de ton mieux, et c'est assez.",
 "Ton cœur sait écrire de belles choses.","Demain est une nouvelle page.","Regarde tout le chemin parcouru.",
 "Ta voix mérite d'être entendue.","Les petites joies font les grands jours."];
-const COLORS=["#fde2e4","#e2ece9","#dfe7fd","#fff1c9","#eadcf8","#ffdccc","#d4f1e4"];
+const COLORS=["#fbc8d4","#cde9df","#c9d7fb","#ffe6a6","#dcc8f5","#ffcdb5","#bde8d4"];
+const OLDC={"#fde2e4":"#fbc8d4","#e2ece9":"#cde9df","#dfe7fd":"#c9d7fb","#fff1c9":"#ffe6a6","#eadcf8":"#dcc8f5","#ffdccc":"#ffcdb5","#d4f1e4":"#bde8d4"};
+const fixC=p=>(OLDC[p.color]?{...p,color:OLDC[p.color]}:p);
 const OLD_SAMPLES=[
 {title:"Petit matin",text:"Le jour se lève tout doucement,\nil pose du rose sur les toits,\net mon cœur, un peu hésitant,\napprend à croire encore en soi.",color:"#fde2e4"},
 {title:"La graine",text:"On ne voit rien sous la terre,\npourtant tout y travaille en secret.\nJe suis cette graine, légère,\nqui fleurira quand elle sera prête.",color:"#d4f1e4"},
@@ -194,7 +197,7 @@ const store={async put(){saveLocal()},async del(){saveLocal()}};
 
 const isSample=p=>OLD_SAMPLES.some(s=>s.title===p.title&&s.text===p.text);
 
-poems=(loadLocal()||[]).filter(p=>!isSample(p));saveLocal();
+poems=(loadLocal()||[]).filter(p=>!isSample(p)).map(fixC);saveLocal();
 sel=sorted()[0]?.id||null;render();
 
 
@@ -310,7 +313,7 @@ $("#importFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";
   try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:data.poems;if(!Array.isArray(list))throw 0;
     let added=0,updated=0;const now=Date.now();
     for(const x of list){if(!x||typeof x!=="object")continue;
-      const p={id:String(x.id||uid()),title:String(x.title||""),text:String(x.text||""),color:COLORS.includes(x.color)?x.color:COLORS[0],created:+x.created||now,updated:+x.updated||now};
+      const p={id:String(x.id||uid()),title:String(x.title||""),text:String(x.text||""),color:COLORS.includes(x.color)?x.color:(OLDC[x.color]||COLORS[0]),created:+x.created||now,updated:+x.updated||now};
       if(!p.title&&!p.text.trim())continue;
       const i=poems.findIndex(y=>y.id===p.id);
       if(i<0){poems.push(p);added++}else if(p.updated>(poems[i].updated||0)){poems[i]=p;updated++}}
