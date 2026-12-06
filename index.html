@@ -59,6 +59,9 @@ h1 small{display:block;font:600 16px/1.4 Nunito,sans-serif;color:var(--soft);mar
 .new{background:var(--accent);color:var(--accentInk);font-size:17px;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 40%,transparent)}
 .new:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .search{width:100%;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--paper);padding:0 18px;font-size:16px}
+.io{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.io button,.io label.btn{flex:1 1 auto;font-size:14px;padding:0 14px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:999px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700}
+.io label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .list{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:560px;padding:4px}
 .card{text-align:left;border-radius:20px;padding:14px 16px;background:var(--c,#fff);color:#3d2f55;min-height:0;font-weight:400;display:block;width:100%;transition:transform .2s}
 .card:hover{transform:translateX(3px)}
@@ -81,6 +84,26 @@ label{font-weight:700;font-size:14px;color:var(--soft)}
 .colors{display:flex;gap:10px;flex-wrap:wrap}
 .colors button{width:44px;padding:0;background:var(--c);border:3px solid transparent}
 .colors button[aria-pressed=true]{border-color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(60,40,90,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet[hidden]{display:none}
+.panel{background:var(--paper);border-radius:28px;box-shadow:0 20px 60px var(--shadow);width:min(560px,100%);max-height:92vh;overflow:auto;padding:24px}
+.panel h3{font:700 34px/1.1 Caveat,cursive;margin:0 0 4px}
+.panel p{margin:0 0 14px;color:var(--soft);font-size:14px}
+.scope{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:999px;margin-bottom:16px}
+.scope button{flex:1;background:transparent;color:var(--ink);min-height:40px}
+.scope button[aria-pressed=true]{background:var(--paper);box-shadow:0 3px 10px var(--shadow)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:20px;padding:14px 16px;min-height:76px;background:var(--o,#eadcf8);color:#3d2f55;font-weight:800}
+.opt small{font-weight:400;font-size:13px;opacity:.8;line-height:1.3}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt:not(:disabled):hover{transform:translateY(-2px)}
+.close{margin-top:16px;width:100%;background:var(--bg);color:var(--ink)}
+#printArea{display:none}
+@media print{body{background:#fff!important}.wrap,.toast,.sheet,.float,.star{display:none!important}#printArea{display:block;color:#3d2f55;font-family:Nunito,sans-serif}
+#printArea h1{font:700 44px/1.1 Caveat,cursive;text-align:center;margin:0 0 30px}
+#printArea article{break-inside:avoid;page-break-inside:avoid;margin:0 0 36px;padding:28px 34px;border-radius:24px;background:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea h2{font:700 36px/1.1 Caveat,cursive;margin:0 0 4px}#printArea .d{font-size:12px;opacity:.7;margin:0 0 14px}
+#printArea pre{white-space:pre-wrap;font:600 22px/1.5 Caveat,cursive;margin:0}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 8px 8px 20px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px var(--shadow);z-index:10;max-width:92vw}
 .toast[hidden]{display:none}
 .toast button{background:var(--accent);color:var(--accentInk);min-height:36px}
@@ -110,12 +133,36 @@ label{font-weight:700;font-size:14px;color:var(--soft)}
     <button class="new" id="newBtn">✎ Écrire un poème</button>
     <input class="search" id="search" type="search" placeholder="Chercher un poème…" aria-label="Chercher un poème">
     <div class="list" id="list"></div>
+    <div class="io">
+      <button id="openExport">⬇ Exporter / envoyer</button>
+      <label class="btn" title="Récupérer des poèmes depuis un fichier de sauvegarde">⬆ Importer<input class="sr" type="file" id="importFile" accept=".json,application/json"></label>
+    </div>
   </aside>
   <section class="page" id="page" aria-live="polite"></section>
 </main>
 <p class="note" id="note">Tes poèmes sont gardés sur ton appareil, rien que pour toi.</p>
 </div>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel">
+    <h3 id="sheetTitle">Exporter ou envoyer</h3>
+    <p>Choisis ce que tu veux partager, puis la façon.</p>
+    <div class="scope"><button id="scOne" aria-pressed="true">Ce poème</button><button id="scAll" aria-pressed="false">Tout le carnet</button></div>
+    <div class="opts">
+      <button class="opt" data-x="share" style="--o:#fde2e4">📤 Envoyer<small>Messages, WhatsApp, mail… selon ton appareil</small></button>
+      <button class="opt" data-x="mail" style="--o:#dfe7fd">✉️ Par e-mail<small>Ouvre ta messagerie avec le poème</small></button>
+      <button class="opt" data-x="whatsapp" style="--o:#d4f1e4">💬 WhatsApp<small>Envoie le texte dans une discussion</small></button>
+      <button class="opt" data-x="copy" style="--o:#fff1c9">📋 Copier<small>Pour le coller où tu veux</small></button>
+      <button class="opt" data-x="pdf" style="--o:#eadcf8">📄 PDF<small>Choisis « Enregistrer en PDF » ou imprime</small></button>
+      <button class="opt" data-x="image" style="--o:#ffdccc">🖼️ Jolie image<small>Une carte pastel à garder ou partager</small></button>
+      <button class="opt" data-x="txt" style="--o:#e2ece9">📝 Texte<small>Fichier .txt simple</small></button>
+      <button class="opt" data-x="word" style="--o:#dfe7fd">📘 Word<small>Fichier .doc à modifier</small></button>
+      <button class="opt" data-x="json" style="--o:#fde2e4">💾 Sauvegarde<small>À réimporter sur un autre appareil</small></button>
+    </div>
+    <button class="close" id="closeSheet">Fermer</button>
+  </div>
+</div>
+<div id="printArea"></div>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo">Annuler</button></div>
 
 <script>
@@ -173,7 +220,7 @@ function renderPage(){
   if(!p){pg.innerHTML=`<h2>Une page blanche</h2><p class="meta">Rien n'est écrit ici pour l'instant.</p><p class="verse">Prends ton temps.\nLes plus beaux mots arrivent\nquand on les attend doucement.</p><div class="tools"><button class="new" id="writeHere">✎ Écrire un poème</button></div>`;return}
   pg.innerHTML=`<h2>${esc(p.title||"Sans titre")}</h2><p class="meta">Écrit le ${fmt(p.created)}${p.updated>p.created+60000?" · modifié le "+fmt(p.updated):""}</p>
   <p class="verse">${esc(p.text)}</p>
-  <div class="tools"><button class="ghost" id="edit">Modifier</button><button class="ghost" id="copy">Copier</button><button class="danger" id="del">Supprimer</button></div>
+  <div class="tools"><button class="ghost" id="edit">Modifier</button><button class="ghost" id="share">Partager / exporter</button><button class="danger" id="del">Supprimer</button></div>
   <div class="dlg" id="dlg" hidden><div><p>Supprimer « ${esc(p.title||"Sans titre")} » ?</p><div class="tools" style="justify-content:center;margin-top:0"><button class="danger" id="yes">Oui, supprimer</button><button class="ghost" id="no">Garder</button></div></div></div>`;
 }
 function startEdit(p){mode="edit";draft=p?{...p}:{id:null,title:"",text:"",color:COLORS[Math.floor(Math.random()*COLORS.length)]};renderPage()}
@@ -192,7 +239,7 @@ $("#page").addEventListener("click",async e=>{
   if(id==="cancel"){mode="read";renderPage()}
   if(id==="del")$("#dlg").hidden=false;
   if(id==="no")$("#dlg").hidden=true;
-  if(id==="copy"){try{await navigator.clipboard.writeText((p.title?p.title+"\n\n":"")+p.text);toast("Poème copié ♡")}catch(err){toast("La copie n'a pas pu se faire")}}
+  if(id==="share")openExport("one");
   if(id==="yes"){lastDeleted=p;poems=poems.filter(x=>x.id!==p.id);sel=sorted()[0]?.id||null;render();toast("Poème supprimé",true);await store.del(p.id)}
 });
 $("#page").addEventListener("submit",async e=>{
@@ -206,7 +253,63 @@ $("#page").addEventListener("submit",async e=>{
   await store.put(p);
 });
 $("#undo").onclick=async()=>{if(!lastDeleted)return;const p=lastDeleted;lastDeleted=null;poems.push(p);sel=p.id;mode="read";render();$("#toast").hidden=true;await store.put(p)};
-addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#dlg");if(d&&!d.hidden)d.hidden=true;else if(mode==="edit"){mode="read";renderPage()}}});
+/* ---------- export / import ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+let scope="one";
+function openExport(s){if(!poems.length){toast("Ton carnet est encore vide");return}
+  scope=(s==="one"&&poems.find(x=>x.id===sel))?"one":"all";setScope();$("#sheet").hidden=false;setTimeout(()=>$("#sheet .opt").focus(),0)}
+function setScope(){$("#scOne").setAttribute("aria-pressed",scope==="one");$("#scAll").setAttribute("aria-pressed",scope==="all");
+  $("#scOne").disabled=!poems.find(x=>x.id===sel);document.querySelector('[data-x="image"] small').textContent=scope==="one"?"Une carte pastel à garder ou partager":"Une carte pastel par poème"}
+const picked=()=>scope==="one"?poems.filter(x=>x.id===sel):sorted().slice().reverse();
+const asText=list=>list.map(p=>(p.title||"Sans titre")+"\n\n"+p.text).join("\n\n~ ~ ~\n\n");
+const baseName=list=>list.length===1?((list[0].title||"poeme").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"poeme"):"mes-poemes-"+today();
+$("#openExport").onclick=()=>openExport("all");
+$("#scOne").onclick=()=>{scope="one";setScope()};$("#scAll").onclick=()=>{scope="all";setScope()};
+$("#closeSheet").onclick=()=>$("#sheet").hidden=true;
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").hidden=true};
+function wrapLines(ctx,text,max){const out=[];for(const raw of text.split("\n")){if(!raw){out.push("");continue}let line="";for(const w of raw.split(" ")){const t=line?line+" "+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t}out.push(line)}return out}
+async function poemImage(p){await document.fonts.load('700 60px Caveat');await document.fonts.load('600 40px Caveat');
+  const W=1080,pad=110,c=document.createElement("canvas"),x=c.getContext("2d");
+  x.font='600 44px Caveat';const lines=wrapLines(x,p.text,W-pad*2);const H=Math.max(1080,420+lines.length*62);
+  c.width=W;c.height=H;const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#ffd6e5");g.addColorStop(.55,"#e6dafb");g.addColorStop(1,"#ffe3d3");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.55)";[[140,120,90],[W-120,220,60],[W-200,H-150,110],[120,H-200,70]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  const cw=W-120,ch=H-120;x.fillStyle=p.color||"#fffaf7";x.shadowColor="rgba(120,90,160,.25)";x.shadowBlur=40;x.shadowOffsetY=14;
+  x.beginPath();x.roundRect(60,60,cw,ch,48);x.fill();x.shadowColor="transparent";
+  x.fillStyle="#3d2f55";x.textAlign="center";x.font='700 72px Caveat';x.fillText(p.title||"Sans titre",W/2,210);
+  x.font='600 44px Caveat';lines.forEach((l,i)=>x.fillText(l,W/2,320+i*62));
+  x.font='700 30px Caveat';x.fillStyle="#e9789f";x.fillText("♡ Mon carnet de poèmes",W/2,H-110);
+  return new Promise(res=>c.toBlob(res,"image/png"))}
+async function shareOrDownload(files,list){
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:list.length===1?list[0].title:"Mes poèmes"});return}catch(e){if(e.name==="AbortError")return}}
+  files.forEach((f,i)=>setTimeout(()=>download(f.name,f,f.type),i*400));toast(files.length>1?files.length+" images téléchargées ♡":"Image téléchargée ♡")}
+$("#sheet .opts").onclick=async e=>{const b=e.target.closest(".opt");if(!b)return;const list=picked();if(!list.length)return;const k=b.dataset.x,txt=asText(list),name=baseName(list);
+  const subject=list.length===1?(list[0].title||"Un poème"):"Mes poèmes";
+  if(k==="share"){if(navigator.share){try{await navigator.share({title:subject,text:txt})}catch(err){}}else{try{await navigator.clipboard.writeText(txt);toast("Ton appareil ne propose pas l'envoi direct : texte copié, colle-le où tu veux ♡")}catch(err){toast("L'envoi direct n'est pas disponible ici")}}}
+  if(k==="mail")location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(txt);
+  if(k==="whatsapp")window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");
+  if(k==="copy"){try{await navigator.clipboard.writeText(txt);toast("Copié ♡")}catch(err){toast("La copie n'a pas pu se faire")}}
+  if(k==="txt")download(name+".txt",(list.length>1?"Mon carnet de poèmes\n\n":"")+txt+"\n","text/plain;charset=utf-8");
+  if(k==="json")download("sauvegarde-poemes-"+today()+".json",JSON.stringify({app:"carnet-poemes",version:1,exported:Date.now(),poems:list},null,2),"application/json");
+  if(k==="word"){const body=list.map(p=>`<h1 style="font-family:Georgia;color:#7a4d8f">${esc(p.title||"Sans titre")}</h1><p style="font-family:Georgia;font-size:14pt;line-height:1.6">${esc(p.text).replace(/\n/g,"<br>")}</p>`).join('<br style="page-break-before:always">');
+    download(name+".doc","\ufeff<html><head><meta charset='utf-8'></head><body>"+body+"</body></html>","application/msword")}
+  if(k==="pdf"){$("#printArea").innerHTML=(list.length>1?"<h1>Mon carnet de poèmes</h1>":"")+list.map(p=>`<article style="--c:${esc(COLORS.includes(p.color)?p.color:COLORS[0])}"><h2>${esc(p.title||"Sans titre")}</h2><p class="d">${fmt(p.created)}</p><pre>${esc(p.text)}</pre></article>`).join("");
+    $("#sheet").hidden=true;document.title=name;setTimeout(()=>{window.print();document.title="Mon carnet de poèmes"},150);return}
+  if(k==="image"){toast("Je dessine ta carte…");try{const files=[];for(const p of list){const blob=await poemImage(p);files.push(new File([blob],baseName([p])+".png",{type:"image/png"}))}await shareOrDownload(files,list)}catch(err){toast("L'image n'a pas pu être créée")}}
+  if(["txt","json","word"].includes(k))toast("Fichier téléchargé ♡");
+  $("#sheet").hidden=true};
+$("#importFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:data.poems;if(!Array.isArray(list))throw 0;
+    let added=0,updated=0;const now=Date.now();
+    for(const x of list){if(!x||typeof x!=="object")continue;
+      const p={id:String(x.id||uid()),title:String(x.title||""),text:String(x.text||""),color:COLORS.includes(x.color)?x.color:COLORS[0],created:+x.created||now,updated:+x.updated||now};
+      if(!p.title&&!p.text.trim())continue;
+      const i=poems.findIndex(y=>y.id===p.id);
+      if(i<0){poems.push(p);added++}else if(p.updated>(poems[i].updated||0)){poems[i]=p;updated++}}
+    saveLocal();sel=sorted()[0]?.id||null;mode="read";render();
+    toast(added||updated?`${added} poème${added>1?"s":""} ajouté${added>1?"s":""}${updated?`, ${updated} mis à jour`:""} ♡`:"Ces poèmes sont déjà dans ton carnet");if(added)celebrate();
+  }catch(err){toast("Ce fichier n'est pas une sauvegarde du carnet")}};
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#sheet").hidden){$("#sheet").hidden=true;return}const d=$("#dlg");if(d&&!d.hidden)d.hidden=true;else if(mode==="edit"){mode="read";renderPage()}}});
 
 /* ---------- mots doux ---------- */
 let mi=Math.floor(Math.random()*MESSAGES.length);
